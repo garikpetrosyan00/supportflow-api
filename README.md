@@ -1,5 +1,7 @@
 # SupportFlow API
 
+![SupportFlow API portfolio cover](docs/assets/supportflow-cover.png)
+
 SupportFlow is a portfolio-grade, multi-tenant customer support backend. It demonstrates the engineering boundaries that matter in a real SaaS API: secure authentication, organization-scoped roles, tenant isolation, guarded workflow transitions, auditability, migrations, integration tests, containers, and CI.
 
 This is intentionally more than a CRUD demo. A customer can see only their own tickets, an agent can manage the queue without gaining admin access, and every meaningful write creates an organization-scoped audit event.
@@ -58,6 +60,13 @@ Compose waits for PostgreSQL, applies Alembic migrations once, and then starts t
 - ReDoc: <http://localhost:8000/redoc>
 - Liveness: <http://localhost:8000/health/live>
 - Database readiness: <http://localhost:8000/health/ready>
+
+<details>
+<summary><strong>Swagger UI preview</strong></summary>
+
+![SupportFlow interactive API documentation](docs/assets/supportflow-swagger.png)
+
+</details>
 
 Load a realistic, repeatable demo dataset:
 
