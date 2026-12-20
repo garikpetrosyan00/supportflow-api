@@ -1,0 +1,54 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "supportflow-api"
+version = "1.0.0"
+description = "Portfolio-grade multi-tenant support ticket API built with FastAPI"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+  "fastapi>=0.116,<1.0",
+  "uvicorn[standard]>=0.35,<1.0",
+  "sqlalchemy[asyncio]>=2.0.43,<3.0",
+  "asyncpg>=0.30,<1.0",
+  "alembic>=1.16,<2.0",
+  "pydantic-settings>=2.10,<3.0",
+  "pyjwt>=2.10,<3.0",
+  "pwdlib[argon2]>=0.3,<1.0",
+  "python-multipart>=0.0.20,<1.0",
+  "email-validator>=2.2,<3.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "aiosqlite>=0.21,<1.0",
+  "httpx>=0.28,<1.0",
+  "pytest>=8.4,<9.0",
+  "coverage>=7.10,<8.0",
+  "ruff>=0.12,<1.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["app"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--strict-markers -q"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "ASYNC"]
+
+[tool.coverage.run]
+source = ["app"]
+concurrency = ["greenlet"]
+omit = ["app/cli/*"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
