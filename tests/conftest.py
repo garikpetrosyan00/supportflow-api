@@ -4,14 +4,18 @@ from collections.abc import AsyncIterator
 import pytest
 from httpx import ASGITransport, AsyncClient
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
-from sqlalchemy.pool import StaticPool
+from sqlalchemy.pool import NullPool, StaticPool
 
 from app.db.base import Base
 from app.db.session import get_db
 from app.main import app
 
 test_database_url = os.getenv("TEST_DATABASE_URL", "sqlite+aiosqlite://")
-engine_options = {"poolclass": StaticPool} if test_database_url.startswith("sqlite") else {}
+engine_options = (
+    {"poolclass": StaticPool}
+    if test_database_url.startswith("sqlite")
+    else {"poolclass": NullPool}
+)
 if test_database_url.startswith("sqlite"):
     engine_options["connect_args"] = {"check_same_thread": False}
 test_engine = create_async_engine(test_database_url, **engine_options)
