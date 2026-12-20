@@ -12,9 +12,7 @@ from app.main import app
 
 test_database_url = os.getenv("TEST_DATABASE_URL", "sqlite+aiosqlite://")
 engine_options = (
-    {"poolclass": StaticPool}
-    if test_database_url.startswith("sqlite")
-    else {"poolclass": NullPool}
+    {"poolclass": StaticPool} if test_database_url.startswith("sqlite") else {"poolclass": NullPool}
 )
 if test_database_url.startswith("sqlite"):
     engine_options["connect_args"] = {"check_same_thread": False}
